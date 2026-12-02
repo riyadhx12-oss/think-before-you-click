@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فكّر قبل أن تضغط | Think Before You Click</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Inter:wght@500;700;800&display=swap">
+<style>
+/* VOICE: calm, urgent-but-friendly public awareness, same world as the video
+   IDEA: a security checkpoint / gate you pass before watching
+   PICTURE: glowing green shield with a check, dotted gold path to the two language doors
+   COLOUR and TYPE: deep maroon radial ground, white, gold #f2bb4a accent, green #3ccf7a; Tajawal + Inter
+   LAYOUT: one centered column, phone first; chooser view and player view swap on #ar / #en */
+:root{color-scheme:dark;--bg:#2a0b18;--ink:#fbf4ee;--muted:#d9c6bd;--gold:#f2bb4a;--green:#3ccf7a;--card:rgba(22,6,13,.78)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 Tajawal,Inter,system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(120% 80% at 50% 30%,#64203c 0%,#3a1022 45%,#12050b 100%) fixed,#12050b}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px max(5vw,16px) 40px;gap:22px;text-align:center}
+.en{font-family:Inter,system-ui,sans-serif}
+.pill{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:999px;padding:10px 22px;background:var(--card);font-weight:800;font-size:clamp(20px,5vw,30px);line-height:1.2}
+.pill b{background:var(--gold);color:#1a0810;border-radius:10px;padding:2px 10px}
+.sub{margin:0;color:var(--muted);font-size:16px;max-width:34ch}
+.hero{width:min(220px,46vw);aspect-ratio:1;filter:drop-shadow(0 0 28px rgba(60,207,122,.45))}
+@media (prefers-reduced-motion:no-preference){.hero{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}}
+.choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(460px,100%)}
+.btn{appearance:none;border:3px solid var(--ink);background:var(--card);color:var(--ink);border-radius:22px;padding:18px 12px;min-height:92px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:800 24px/1.2 Tajawal,Inter,sans-serif;transition:transform .15s,background .15s}
+.btn small{font:500 14px/1.3 Tajawal,Inter,sans-serif;color:var(--muted)}
+.btn.en{font-family:Inter,sans-serif}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:#1a0810;transform:translateY(-2px);outline:none}
+.btn:hover small,.btn:focus-visible small{color:#3a1022}
+.btn:focus-visible{box-shadow:0 0 0 4px rgba(242,187,74,.45)}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.player{display:none;width:min(960px,100%);flex-direction:column;gap:16px;align-items:center}
+.frame{width:100%;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ghost{appearance:none;border:2px solid rgba(251,244,238,.6);background:transparent;color:var(--ink);border-radius:999px;padding:10px 20px;min-height:44px;font:700 16px Tajawal,Inter,sans-serif;cursor:pointer}
+.ghost:hover,.ghost:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.tips{display:grid;gap:10px;width:100%;max-width:640px;padding:0;margin:4px 0 0;list-style:none;text-align:start}
+.tips li{background:var(--card);border:2px solid rgba(251,244,238,.25);border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.tips i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--green);color:#0d2a18;display:grid;place-items:center;font-style:normal;font-weight:800}
+.gate{display:contents}body.watching .gate{display:none}body.watching .player{display:flex}
+#studio{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;font:18px/1.5 "Segoe UI",Tahoma,sans-serif}
+#studio[hidden]{display:none}body.studio main{display:none}
+#studio button{font:700 26px "Segoe UI",sans-serif;padding:18px 40px;border-radius:999px;border:3px solid #fbf4ee;background:#f2bb4a;color:#1a0810;cursor:pointer;min-height:44px}
+#studio select{font:16px "Segoe UI",sans-serif;padding:8px;max-width:90vw}#studio label{display:block}
+#line{font-size:clamp(24px,4vw,44px);max-width:1100px;min-height:3em}.sst{color:#d9c6bd}
+</style>
+</head>
+<body>
+<main>
+  <section class="gate">
+    <svg class="hero" viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M100 18c25 13 42 13 66 13 3 70-20 112-66 151C54 143 31 101 34 31c24 0 41 0 66-13z" fill="#3ccf7a" stroke="#fbf4ee" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M66 100l24 24 46-50" fill="none" stroke="#fbf4ee" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="pill" dir="rtl">فكّر قبل أن <b>تضغط</b></div>
+    <div class="pill en" dir="ltr">Think Before You <b>Click</b></div>
+    <p class="sub">فيديو توعوي قصير عن الاحتيال الإلكتروني. اختر لغتك<br><span class="en" dir="ltr">A short awareness video on online fraud. Choose your language</span></p>
+    <div class="choose">
+      <button class="btn" id="go-ar" type="button">العربية<small>شاهد بالعربية</small></button>
+      <button class="btn en" id="go-en" type="button" dir="ltr">English<small>Watch in English</small></button>
+    </div>
+    <p class="hint">⏱ 1:31 · 🔊</p>
+  </section>
+
+  <section class="player" aria-live="polite">
+    <div class="pill" id="p-title"></div>
+    <div class="frame"><video id="v" controls playsinline preload="metadata"></video></div>
+    <div class="row">
+      <button class="ghost" id="back" type="button"></button>
+      <button class="ghost" id="swap" type="button"></button>
+    </div>
+    <p class="hint" id="vo-note" hidden></p>
+    <ul class="tips" id="tips"></ul>
+  </section>
+</main>
+
+<script>
+{
+  const T={
+    ar:{dir:'rtl',src:'ar.mp4',voOn:'🔊 التعليق الصوتي: يعمل',voOff:'🔇 التعليق الصوتي: متوقف',noVoice:'جهازك لا يحتوي صوتاً عربياً، تابع النص المكتوب في الفيديو.',
+        cues:[[0,'تصلك رسالة عادية.. من رقم لا تعرفه.'],[8.3,'استعجال، ومبلغ بسيط، ورابط غريب.. هذا هو الطُّعم، حتى لا تفكّر مرتين.'],[17.3,'ضغطة واحدة فقط، تفتح لك صفحة تشبه بنكك تماماً.'],[26.3,'انظر إلى الرابط جيداً: الرابط الحقيقي قصير ورسمي، والمزيّف طويل وغريب.'],[35.3,'ثم يتصل بك شخص يقول إنه من البنك، ويطلب رمز التحقق. تذكّر: البنك لا يطلبه أبداً.'],[45.3,'إذا شاركت الرمز مرة واحدة، فقد يُفرَّغ حسابك خلال دقائق.'],[53.3,'يستعجلك، رابط مجهول، يطلب رمزاً أو كلمة مرور، عرض مغرٍ.. علامة واحدة من هذه تكفي لتتوقّف.'],[64.3,'توقّف ولا تضغط. تحقّق من التطبيق الرسمي فقط. وبلّغ بنكك فوراً، وعبر تطبيق كلنا أمن.'],[74.3,'فعّل التحقق بخطوتين، واستخدم كلمة مرور قوية، وفعّل تنبيهات العمليات.'],[83.3,'فكّر قبل أن تضغط.. كن واعياً، تبقَ آمناً.']],title:'فكّر قبل أن <b>تضغط</b>',back:'الرجوع',swap:'Watch in English',
+        tips:['لا تضغط على روابط من رسائل مجهولة','البنك لا يطلب رمز التحقق أبداً','فعّل التحقق بخطوتين وتنبيهات العمليات','بلّغ بنكك فوراً، وعبر تطبيق «كلنا أمن»']},
+    en:{dir:'ltr',src:'en.mp4',voOn:'🔊 Voice-over: on',voOff:'🔇 Voice-over: off',noVoice:'No English voice on this device. Follow the on-screen text.',
+        cues:[[0,"It starts with a normal-looking text, from a number you don't know."],[8.3,"Urgency, a small amount, a strange link. That's the bait, so you don't think twice."],[17.3,'Just one click opens a page that looks exactly like your bank.'],[26.3,'Look closely. The real link is short and official. The fake one is long and strange.'],[35.3,"Then someone calls, says they're from your bank, and asks for your code. Banks never ask for it."],[45.3,'Share it once, and your account can be emptied in minutes.'],[53.3,'It rushes you, sends an unknown link, asks for codes, or sounds too good to be true. Any one sign is enough to stop.'],[64.3,"Stop, and don't click. Verify through the official app. Report it to your bank, and through the Kollona Amn app."],[74.3,'Turn on two-factor authentication, use a strong password, and enable transaction alerts.'],[83.3,'Think before you click. Stay aware, stay safe.']],title:'Think Before You <b>Click</b>',back:'Back',swap:'شاهد بالعربية',
+        tips:["Don't tap links in messages from unknown senders",'Banks never ask for your verification code','Turn on two-factor authentication and transaction alerts','Report fraud to your bank right away, and via the Kollona Amn app']}
+  };
+  const v=document.getElementById('v'),tips=document.getElementById('tips');
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function show(lang,play){
+    const L=T[lang];
+    if(!L){document.body.classList.remove('watching');try{v.pause()}catch(e){};stopVo&&stopVo();document.documentElement.lang='ar';document.documentElement.dir='rtl';return;}
+    document.documentElement.lang=lang;document.documentElement.dir=L.dir;
+    const pt=document.getElementById('p-title');pt.innerHTML=L.title;pt.dir=L.dir;
+    document.getElementById('back').textContent=L.back;
+    document.getElementById('swap').textContent=L.swap;
+    tips.innerHTML=L.tips.map(t=>'<li><i>✓</i><span>'+esc(t)+'</span></li>').join('');
+    if(!v.src.endsWith(L.src)){v.src=L.src;}
+    document.body.classList.add('watching');setVoBtn();if(!SS){voBtn.hidden=true;}
+    if(play){const p=v.play();if(p&&p.catch)p.catch(()=>{});}
+  }
+  // ---- voice-over with the device's own speech voices ----
+  const SS=null;let voOn=true,last=-1,cur=null;
+  const voBtn={textContent:'',setAttribute(){},hidden:false,addEventListener(){}},note=document.getElementById('vo-note');
+  function pickVoice(lang){
+    if(!SS)return null;const vs=SS.getVoices()||[];
+    const m=vs.filter(x=>(x.lang||'').toLowerCase().replace('_','-').startsWith(lang));
+    if(!m.length)return null;
+    const score=x=>{const n=x.name+' '+x.lang;let s=0;
+      if(/natural|neural|premium|enhanced|online/i.test(n))s+=4;
+      if(lang==='ar'&&/sa/i.test(x.lang))s+=3;if(lang==='en'&&/us|gb/i.test(x.lang))s+=2;
+      if(/google|majed|maged|hamed|zariyah|samantha|aria|jenny|daniel/i.test(n))s+=2;if(x.localService)s+=1;return s;};
+    return m.sort((a,b)=>score(b)-score(a))[0];
+  }
+  function lang(){return document.documentElement.lang==='en'?'en':'ar';}
+  function setVoBtn(){const L=T[lang()];voBtn.textContent=voOn?L.voOn:L.voOff;voBtn.setAttribute('aria-pressed',String(voOn));}
+  function stopVo(){try{SS&&SS.cancel()}catch(e){}}
+  function say(text){
+    if(!SS||!voOn)return;stopVo();const l=lang(),u=new SpeechSynthesisUtterance(text);
+    const vc=pickVoice(l);u.lang=l==='ar'?'ar-SA':'en-US';if(vc)u.voice=vc;u.rate=l==='ar'?1.05:1.0;u.pitch=1;
+    note.hidden=!!vc||!SS.getVoices().length?note.hidden:false;if(!vc&&SS.getVoices().length){note.textContent=T[l].noVoice;note.hidden=false;}else note.hidden=true;
+    cur=u;try{SS.speak(u)}catch(e){}
+  }
+  function cueAt(t){const c=T[lang()].cues;let i=-1;for(let k=0;k<c.length;k++)if(t>=c[k][0])i=k;return i;}
+  v.addEventListener('timeupdate',()=>{if(v.paused||v.seeking)return;const i=cueAt(v.currentTime);if(i!==last){last=i;if(i>=0&&v.currentTime-T[lang()].cues[i][0]<1.5)say(T[lang()].cues[i][1]);}});
+  v.addEventListener('play',()=>{const i=cueAt(v.currentTime);if(i>=0&&i!==last){last=i;say(T[lang()].cues[i][1]);}else if(SS&&SS.paused)SS.resume();});
+  v.addEventListener('pause',()=>{stopVo();last=-1;});
+  v.addEventListener('seeking',()=>{stopVo();last=-1;});
+  v.addEventListener('ended',()=>{last=-1;});
+  voBtn.addEventListener('click',()=>{voOn=!voOn;setVoBtn();if(!voOn)stopVo();else if(!v.paused){last=-1;}});
+  if(SS&&'onvoiceschanged' in SS)SS.onvoiceschanged=()=>{};
+  function unlock(){ // must run inside the tap so phones allow speech later
+    if(!SS)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u);}catch(e){}
+  }
+  function go(lang){unlock();last=-1;if(location.hash!=='#'+lang){try{history.pushState(null,'','#'+lang)}catch(e){location.hash=lang;return;}}show(lang,true);}
+  document.getElementById('go-ar').addEventListener('click',()=>go('ar'));
+  document.getElementById('go-en').addEventListener('click',()=>go('en'));
+  document.getElementById('swap').addEventListener('click',()=>go(document.documentElement.lang==='ar'?'en':'ar'));
+  document.getElementById('back').addEventListener('click',()=>{try{history.pushState(null,'',location.pathname+location.search)}catch(e){};show(null);});
+  addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+  addEventListener('popstate',()=>show(location.hash.slice(1),false));
+  show(location.hash.slice(1),false);
+}
+</script>
+</body>
+</html>
